@@ -11,6 +11,7 @@ class SuspiciousTransaction(BaseModel):
     risk: RiskLevel
     reason: str
     recommendation: str
+    anomalies: list[str] = Field(default_factory=list)
 
 
 class AIAnalysisResult(BaseModel):
@@ -21,5 +22,7 @@ class AIAnalysisResult(BaseModel):
     )
 
 
-def validate_ai_result(data: dict) -> AIAnalysisResult:
+def validate_ai_result(data: AIAnalysisResult | dict) -> AIAnalysisResult:
+    if isinstance(data, AIAnalysisResult):
+        return data
     return AIAnalysisResult.model_validate(data)

@@ -1,0 +1,188 @@
+[
+  {
+    "name": "normal baseline",
+    "payments": [
+      {
+        "reference": "NORMAL-1",
+        "amount": 100000,
+        "currency": "IDR",
+        "status": "SUCCESS",
+        "customer_id": "SYNTHETIC-A",
+        "created_at": "2026-11-30T08:00:00"
+      },
+      {
+        "reference": "NORMAL-2",
+        "amount": 125000,
+        "currency": "IDR",
+        "status": "FAILED",
+        "customer_id": "SYNTHETIC-B",
+        "created_at": "2026-11-30T08:01:00"
+      },
+      {
+        "reference": "NORMAL-3",
+        "amount": 150000,
+        "currency": "IDR",
+        "status": "SUCCESS",
+        "customer_id": "SYNTHETIC-C",
+        "created_at": "2026-11-30T08:02:00"
+      }
+    ],
+    "expected_references": [],
+    "expected_risk_levels": {},
+    "expected_evidence_terms": {},
+    "sample_explanations": []
+  },
+  {
+    "name": "unusually large amount",
+    "payments": [
+      {
+        "reference": "BASE-1",
+        "amount": 100000,
+        "currency": "IDR",
+        "status": "SUCCESS",
+        "customer_id": "SYNTHETIC-A",
+        "created_at": "2026-11-30T08:00:00"
+      },
+      {
+        "reference": "BASE-2",
+        "amount": 110000,
+        "currency": "IDR",
+        "status": "SUCCESS",
+        "customer_id": "SYNTHETIC-B",
+        "created_at": "2026-11-30T08:01:00"
+      },
+      {
+        "reference": "BASE-3",
+        "amount": 120000,
+        "currency": "IDR",
+        "status": "SUCCESS",
+        "customer_id": "SYNTHETIC-C",
+        "created_at": "2026-11-30T08:02:00"
+      },
+      {
+        "reference": "LARGE-1",
+        "amount": 5000000,
+        "currency": "IDR",
+        "status": "PENDING",
+        "customer_id": "SYNTHETIC-D",
+        "created_at": "2026-11-30T08:03:00"
+      }
+    ],
+    "expected_references": ["LARGE-1"],
+    "expected_risk_levels": {
+      "LARGE-1": "MEDIUM"
+    },
+    "expected_evidence_terms": {
+      "LARGE-1": ["nominal", "ambang"]
+    },
+    "sample_explanations": [
+      {
+        "reference": "LARGE-1",
+        "risk": "MEDIUM",
+        "reason": "Nominal transaksi melebihi ambang anomali.",
+        "recommendation": "Verifikasi transaksi sebelum diproses."
+      }
+    ]
+  },
+  {
+    "name": "repeated same-customer payments",
+    "payments": [
+      {
+        "reference": "REPEAT-1",
+        "amount": 100000,
+        "currency": "IDR",
+        "status": "SUCCESS",
+        "customer_id": "SYNTHETIC-REPEAT",
+        "created_at": "2026-11-30T09:00:00"
+      },
+      {
+        "reference": "REPEAT-2",
+        "amount": 100000,
+        "currency": "IDR",
+        "status": "FAILED",
+        "customer_id": "SYNTHETIC-REPEAT",
+        "created_at": "2026-11-30T09:03:00"
+      },
+      {
+        "reference": "REPEAT-3",
+        "amount": 100000,
+        "currency": "IDR",
+        "status": "SUCCESS",
+        "customer_id": "SYNTHETIC-REPEAT",
+        "created_at": "2026-11-30T09:06:00"
+      }
+    ],
+    "expected_references": ["REPEAT-1", "REPEAT-2", "REPEAT-3"],
+    "expected_risk_levels": {
+      "REPEAT-1": "HIGH",
+      "REPEAT-2": "HIGH",
+      "REPEAT-3": "HIGH"
+    },
+    "expected_evidence_terms": {
+      "REPEAT-1": ["berulang", "10 menit"],
+      "REPEAT-2": ["berulang", "10 menit"],
+      "REPEAT-3": ["berulang", "10 menit"]
+    },
+    "sample_explanations": [
+      {
+        "reference": "REPEAT-1",
+        "risk": "HIGH",
+        "reason": "Transaksi berulang dengan nominal sama dalam 10 menit.",
+        "recommendation": "Tinjau dan verifikasi transaksi."
+      },
+      {
+        "reference": "REPEAT-2",
+        "risk": "HIGH",
+        "reason": "Transaksi berulang dengan nominal sama dalam 10 menit.",
+        "recommendation": "Tinjau dan verifikasi transaksi."
+      },
+      {
+        "reference": "REPEAT-3",
+        "risk": "HIGH",
+        "reason": "Transaksi berulang dengan nominal sama dalam 10 menit.",
+        "recommendation": "Tinjau dan verifikasi transaksi."
+      }
+    ]
+  },
+  {
+    "name": "hard window boundary and different customers",
+    "payments": [
+      {
+        "reference": "EDGE-1",
+        "amount": 100000,
+        "currency": "IDR",
+        "status": "SUCCESS",
+        "customer_id": "SYNTHETIC-A",
+        "created_at": "2026-11-30T10:00:00+07:00"
+      },
+      {
+        "reference": "EDGE-2",
+        "amount": 100000,
+        "currency": "IDR",
+        "status": "SUCCESS",
+        "customer_id": "SYNTHETIC-A",
+        "created_at": "2026-11-30T10:05:00+07:00"
+      },
+      {
+        "reference": "EDGE-3",
+        "amount": 100000,
+        "currency": "IDR",
+        "status": "SUCCESS",
+        "customer_id": "SYNTHETIC-A",
+        "created_at": "2026-11-30T10:10:01+07:00"
+      },
+      {
+        "reference": "EDGE-4",
+        "amount": 100000,
+        "currency": "IDR",
+        "status": "SUCCESS",
+        "customer_id": "SYNTHETIC-B",
+        "created_at": "2026-11-30T10:05:30+07:00"
+      }
+    ],
+    "expected_references": [],
+    "expected_risk_levels": {},
+    "expected_evidence_terms": {},
+    "sample_explanations": []
+  }
+]

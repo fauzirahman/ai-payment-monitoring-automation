@@ -20,6 +20,7 @@ def generate_csv_report(analysis, output_path):
             "risk",
             "reason",
             "recommendation",
+            "anomalies",
         ])
 
         for item in rows:
@@ -28,6 +29,7 @@ def generate_csv_report(analysis, output_path):
                 item.risk,
                 item.reason,
                 item.recommendation,
+                " | ".join(item.anomalies),
             ])
 
     return output_path
